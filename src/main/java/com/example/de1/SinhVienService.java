@@ -10,23 +10,33 @@ public class SinhVienService {
         return s == null || s.trim().isEmpty();
     }
 
-    public void them(SinhVien sv) {
+    private void validate(SinhVien sv) {
         if (sv == null
                 || rong(sv.getMaSV())
                 || rong(sv.getTenSV())
                 || rong(sv.getChuyenNganh()))
             throw new IllegalArgumentException("Khong duoc de trong");
+        if (sv.getDiemTrungBinh() < 0 || sv.getDiemTrungBinh() > 10)
+            throw new IllegalArgumentException("Diem phai nam trong 0.0 - 10.0");
+    }
+
+    public void them(SinhVien sv) {
+        validate(sv);
         ds.add(sv);
     }
 
-    public boolean suaSV(String id, float diemMoi) {
+    public boolean suaSV(String id, SinhVien svMoi) {
         if (rong(id))
             throw new IllegalArgumentException("ID khong duoc de trong");
-        if (diemMoi < 0 || diemMoi > 10)
-            throw new IllegalArgumentException("Diem phai nam trong 0.0 - 10.0");
+        validate(svMoi);
         for (SinhVien sv : ds) {
             if (sv.getMaSV().equals(id)) {
-                sv.setDiemTrungBinh(diemMoi);
+                sv.setMaSV(svMoi.getMaSV());
+                sv.setTenSV(svMoi.getTenSV());
+                sv.setTuoi(svMoi.getTuoi());
+                sv.setDiemTrungBinh(svMoi.getDiemTrungBinh());
+                sv.setKyHoc(svMoi.getKyHoc());
+                sv.setChuyenNganh(svMoi.getChuyenNganh());
                 return true;
             }
         }
