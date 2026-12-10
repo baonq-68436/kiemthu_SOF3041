@@ -17,6 +17,9 @@ public class SinhVienServiceTest {
         service.them(new SinhVien("SV001", "Nguyen Van A", 20, 7.5f, 3, "CNTT"));
     }
 
+    // diem hop le: 0.0, 0.1, 9.9, 10.0
+    // diem KHL  : -0.1, 10.1
+
     // --- Bien duoi diem ---
 
     // diem = 0.0 (bien min hop le)
@@ -65,7 +68,7 @@ public class SinhVienServiceTest {
         assertTrue(service.suaSV("SV001", 5.0f));
     }
 
-    // EP khong hop le: ID khong ton tai
+    // EP KHL: ID khong ton tai
     @Test
     public void EP_KHL_idKhongTonTai() {
         assertThrows(IllegalArgumentException.class, () -> service.suaSV("SV999", 7.0f));
@@ -80,9 +83,9 @@ public class SinhVienServiceTest {
             () -> service.them(new SinhVien("", "Nguyen Van B", 20, 8.0f, 2, "CNTT")));
     }
 
-    // ten rong
+    // tenSV rong
     @Test
-    public void KHL_tenRong() {
+    public void KHL_tenSVRong() {
         assertThrows(IllegalArgumentException.class,
             () -> service.them(new SinhVien("SV002", "", 20, 8.0f, 2, "CNTT")));
     }
